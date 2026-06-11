@@ -1,0 +1,64 @@
+[package]
+name = "focused-one"
+version = "0.1.0"
+edition = "2024"
+description = "桌面悬浮组件 — 透明、置顶、可穿透的浮动信息面板"
+license = "MIT"
+repository = ""
+authors = ["Lex"]
+
+[dependencies]
+# 窗口管理
+winit = "0.30"
+
+# 原始窗口句柄 (用于获取原生窗口指针调用平台 API)
+raw-window-handle = "0.6"
+
+# CPU 渲染 — 避免 GPU 开销，适合轻量悬浮层
+softbuffer = "0.4"
+tiny-skia = "0.11"
+
+# 文字排版 — 纯 Rust，支持 CJK
+cosmic-text = "0.12"
+
+# 系统托盘图标与菜单
+tray-icon = "0.19"
+
+# 系统通知
+notify-rust = "4"
+
+# 开机启动
+auto-launch = "0.6"
+
+# 数据序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 日志
+log = "0.4"
+env_logger = "0.11"
+
+# 错误处理
+thiserror = "2"
+
+# 配置目录查找
+dirs = "6"
+
+# 平台条件依赖 — Windows
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_Controls",
+    "Win32_System_Com",
+    "Win32_Foundation",
+] }
+
+# 平台条件依赖 — macOS
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,24 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 环境
+.env
+.env.local
+
+# 用户数据 (运行时由程序生成在系统数据目录下)
+*.db
+*.db-shm
+*.db-wal
